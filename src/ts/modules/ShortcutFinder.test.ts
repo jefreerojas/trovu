@@ -23,6 +23,28 @@ describe("ShortcutFinder.matchShortcuts", () => {
 });
 
 describe("ShortcutFinder.findShortcut", () => {
+  test("finds the Google shortcut for g with one argument", () => {
+    const logger = { info: jest.fn(), warning: jest.fn(), error: jest.fn() };
+    const shortcut = { reachable: true, url: "https://www.google.com/search?q=<query>" };
+    const env = {
+      keyword: "g",
+      args: ["berlin"],
+      argumentString: "berlin",
+      query: "g berlin",
+      defaultKeyword: "",
+      namespaceInfos: {
+        aa: {
+          shortcuts: {
+            "g 1": shortcut,
+          },
+        },
+      },
+      logger,
+    };
+
+    expect(ShortcutFinder.findShortcut(env)).toBe(shortcut);
+  });
+
   test("falls back to the whole argument string when comma-splitting misses a shortcut", () => {
     const logger = { info: jest.fn(), warning: jest.fn(), error: jest.fn() };
     const shortcut = { reachable: true, url: "https://example.com" };
